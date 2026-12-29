@@ -1,104 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-	<head>
-		<title>WiFi-CLOCK Web installer</title>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<meta name="theme-color" content="#222222">
-		<meta name="description" content="WiFi Часы, погода, датчики (температуры, влажности, давления, CO2) на esp32 и esp8266 c использованием матрицы MAX7219">
-		<link rel="shortcut icon" href="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABiAgAAFgAAAIlQTkcNChoKAAAADUlIRFIAAAAQAAAAEAgGAAAAH/P/YQAAAAlwSFlzAAALEwAACxMBAJqcGAAAAhRJREFUOI2Vk71rk1EUxn/nvjep+bBpiCR+URMS1EklqNWpkwg6dFKof4BVFIS6KHQQwVEUjLtSUBdxUgcHcetUsURbyCASTI21MbFJ89H3zXXImy9c6jOde7jPcx+ec49w9yUDeAJmFcPtwM4xHNueazVqQdGeW23HxhgzC0wCU12CBkAAA9Sax/DqAJZQq20gSp8wth3EcUAUQBIhjQjDAm1AeLg3FjpYKFXjlOs5lBiDRBBRYL6493ejxM+o/xnGXOoKzFNvJcOR4Ons1TOs1Zo+EULStdV5bQxLUaxs8uJznsz75WkC3jgiqxpYwWuVq782kuVGKzoe8jO/kMP4vfSNgqk2mT6V4kgsROZdtoYxi4iUNHAPbbFV3jxebdnRp0vfuHL/NewPM4RCmXz7LDcmUmCpdeB6PwNjwFIoEUIjHtgXhmhoWAAh4vPSsB3cyHshPgbiwGG2jxjwBvih/oM0iCEH19x6AZjYpsAacK4r0INPW1SaW/D997+UQpn1eosd2gL6A9LAHBDDaSdsY5hJJ/DcPA/BkWGBaoMLJ1Od2mmHgQxQ0sAhRJKM6OidD8vMpBNMHj0AnbT70IqlYoXn2TxoK4hIGihIb5mUPOBP/TJOuwUU3aD2uC7zru1dKAkw6n/V/coytI2GjxiTAy66nbd0RpZ2z48QphAZH8ygD+ETIoWBzgrwc+D8FVgcpPwFgiKwhP13NwcAAAAASUVORK5CYII="/>
-		<link rel="stylesheet" href="./css/style.css">  
-  </head>
-  <body>
-		<div id="dclock"></div>
-    <div class="content">
-			<div class="hh">
-				<h1>WiFi-CLOCK</h1>
-				<h3>ВЕБ УСТАНОВЩИК</h3>
-			</div>
-			<ol>
-				<li>Выберите версию прощивки;</li>
-				<li>Подключите плату ESP к USB-порту;</li>
-				<li>Нажмите кнопку «Установить»;</li>
-				<li id="coms">В появившемся окне выберите COM-порт подключенной платы;<a class="comsHelp" data-tooltip="Не отображается нужный COM порт?">&#xe800;</a>
-					<div class="coms hide">
-						<p>Возможно, вам не хватает драйверов для вашей платы.</p>
-						<p>Драйверы для чипов, обычно используемых в платах ESP:</p>
-						<div class="drv">
-							<a href="./drivers/CH340G.rar" target="_blank">CH340G</a> |
-							<a href="./drivers/CH9102x.rar" target="_blank">CH9102x</a> |
-							<a href="./drivers/CP210x.rar" target="_blank">CP210x</a> |
-							<a href="./drivers/PL2303.rar" target="_blank">PL2303</a>
-						</div>
-						<p>Так же убедитесь, что используемый USB-кабель исправен.</p>
-					</div>
-				</li>
-				<li>Нажмите кноку «Подключиться»</li>
-				<li>Затем в «Панели управления» 2 раза нажмите «Установить WiFi-CLOCK x»</li>
-			</ol>
-			
-			<div class="radios">
-				<li><label><input type="radio" name="type" value="32" /> ESP32 - WI-FI CLOCK<span id="esp32"></span></label><a class="comsDwl" href="https://github.com/WonderCRM/wondercrm.github.io/tree/main/fw/32" target="_blank"></a></li>
-				<li><label><input type="radio" name="type" value="8266" /> ESP8266 - WI-FI CLOCK<span id="esp8266"></span></label><a class="comsDwl" href="https://github.com/WonderCRM/wondercrm.github.io/tree/main/fw/8266" target="_blank"></a></li>
-				<p class="button-row" align="center">
-					<esp-web-install-button class="invisible"></esp-web-install-button>
-				</p>
-			</div>
-		</div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10170b">
+  <meta name="description" content="WiFi-CLOCK — веб-установщик прошивки для ESP32 и ESP8266.">
+  <meta name="color-scheme" content="dark">
+  <title>WiFi-CLOCK — Web Flasher</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-		<div class="footer">
-			<div>
-				<a href="https://github.com/WonderCRM/wondercrm.github.io/raw/main/Инструкция8266.pdf" target="_blank">Инструкция 8266</a> |
-				<a href="https://github.com/WonderCRM/wondercrm.github.io/raw/main/Инструкция32.pdf" target="_blank">Инструкция 32</a>
-			</div>
-			<div>
-				<a href="https://t.me/s/CRMdevelop" target="_blank">Telegram</a>
-			</div>
-		</div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="WiFi-CLOCK">
+        <span class="brand-indicator" aria-hidden="true"></span>
+        <span>WiFi-CLOCK</span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" id="pwaInstall" class="pwa-button" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m0 0 4-4m-4 4L6 8M3 13v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>
+          <span data-i18n="installApp">Установить приложение</span>
+        </button>
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-button active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
 
-    <script>
-			function clock() {
-				var now = new Date(),
-						secs = ('0' + now.getSeconds()).slice(-2),
-						mins = ('0' + now.getMinutes()).slice(-2),
-						hr = now.getHours(),
-						dd = (secs % 2 == 0 ? ":" : " ");
-				document.getElementById("dclock").innerHTML = hr + dd + mins + dd + secs;
-				setTimeout(()=> requestAnimationFrame(clock), 1000);
-			}
-			requestAnimationFrame(clock);
-			
-      document.querySelectorAll('input[name="type"]').forEach(radio =>
-        radio.addEventListener("change", () => {
-          const button = document.querySelector('esp-web-install-button');
-          button.manifest = `./manifest_${radio.value}.json`;
-          button.classList.remove('invisible');
-        }
-      ));
-			
-      document.getElementsByClassName("comsHelp")[0].addEventListener("click", () => {
-          document.getElementsByClassName('coms')[0].classList.remove('hide');
-					document.getElementsByClassName("comsHelp")[0].classList.add('hide');
-        }
-      );
-			
-			function getVer(board) {
-				var xhr = new XMLHttpRequest();
-				xhr.open('GET', `./manifest_${board}.json`, true);
-				xhr.onload = function() {
-					try {
-						var obj = JSON.parse(xhr.responseText);
-						document.getElementById(`esp${board}`).innerHTML = obj.version;
-					} catch (e) {
-						console.log(`GET request error for ESP${board} board software version`);
-					}
-				}
-				xhr.send(null);
-			}
-			
-			getVer("32");
-			getVer("8266");
-    </script>
-		<script type="module" src="./js/install-button.js"></script>
-  </body>
+    <main class="stage">
+      <div class="clock-backdrop" aria-hidden="true">
+        <div class="clock-glow"></div>
+        <div class="clock-content">
+          <div class="clock-date"><span class="clock-live-dot"></span><span id="clockDate">Понедельник, 29 декабря</span></div>
+          <div class="clock-display">
+            <span id="clockHours">00</span><span class="clock-colon">:</span><span id="clockMinutes">00</span><span id="clockSeconds" class="clock-seconds">00</span>
+          </div>
+        </div>
+        <div class="clock-sweep"></div>
+      </div>
+
+      <section class="flasher-card" aria-labelledby="flasherTitle">
+        <div class="card-head">
+          <div class="card-kicker"><span class="kicker-dot"></span><span data-i18n="firmwareLabel">УСТАНОВКА ПРОШИВКИ WiFi-CLOCK</span></div>
+        </div>
+
+        <div class="board-label" data-i18n="boardTypeLabel">ВЫБЕРИТЕ ПЛАТУ</div>
+        <div class="board-options" role="radiogroup" aria-label="Выбор платы">
+          <label class="board-option" data-board-card="32">
+            <input type="radio" name="board" value="32">
+            <span class="radio-indicator" aria-hidden="true"></span>
+            <span class="board-info">
+              <strong>ESP32</strong>
+              <span class="version-line"><span data-i18n="currentVersion">Версия</span><b id="version32" class="version-value">…</b></span>
+            </span>
+            <span class="board-check" aria-hidden="true">✓</span>
+          </label>
+          <label class="board-option" data-board-card="8266">
+            <input type="radio" name="board" value="8266">
+            <span class="radio-indicator" aria-hidden="true"></span>
+            <span class="board-info">
+              <strong>ESP8266</strong>
+              <span class="version-line"><span data-i18n="currentVersion">Версия</span><b id="version8266" class="version-value">…</b></span>
+            </span>
+            <span class="board-check" aria-hidden="true">✓</span>
+          </label>
+        </div>
+
+        <div class="selection-hint" id="selectionHint">
+          <span class="hint-line" aria-hidden="true"></span>
+          <span data-i18n="selectionHint">Выберите плату, чтобы продолжить</span>
+        </div>
+
+        <div class="install-area" id="installArea" hidden>
+          <div class="selected-summary">
+            <span class="selected-mark" aria-hidden="true">✓</span>
+            <span class="selected-device"><small data-i18n="selectedDevice">ВЫБРАНО</small><strong id="selectedBoardName">ESP32</strong></span>
+            <span class="selected-version" id="selectedVersion"></span>
+          </div>
+          <div class="install-button-wrap">
+            <esp-web-install-button id="installButton" class="installer" aria-label="Install firmware"></esp-web-install-button>
+          </div>
+        </div>
+
+        <div class="card-utilities">
+          <div class="guide-links" aria-label="Installation guides">
+            <a class="guide-link" href="./Инструкция32.pdf" target="_blank" rel="noopener">
+              <span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M8.5 13h7M8.5 16h7"/></svg></span>
+              <span class="guide-copy"><strong data-i18n="guidePdf32">Инструкция ESP32</strong><small>PDF</small></small></span>
+              <span class="guide-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="guide-link" href="./Инструкция8266.pdf" target="_blank" rel="noopener">
+              <span class="guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M8.5 13h7M8.5 16h7"/></svg></span>
+              <span class="guide-copy"><strong data-i18n="guidePdf8266">Инструкция ESP8266</strong><small>PDF</small></span>
+              <span class="guide-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <details class="drivers-card">
+            <summary><span class="driver-icon" aria-hidden="true">↓</span><span data-i18n="driversTitle">USB-драйверы</span><span class="drivers-hint" data-i18n="driversHint">при необходимости</span><span class="expand-icon" aria-hidden="true">+</span></summary>
+            <div class="driver-links">
+              <a href="./drivers/CH340G.rar" download>CH340G</a>
+              <a href="./drivers/CH9102x.rar" download>CH9102x</a>
+              <a href="./drivers/CP210x.rar" download>CP210x</a>
+              <a href="./drivers/PL2303.rar" download>PL2303</a>
+            </div>
+          </details>
+        </div>
+
+        <div class="browser-warning" id="browserWarning" hidden>
+          <span class="warning-symbol" aria-hidden="true">!</span>
+          <p id="browserWarningText"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
 </html>

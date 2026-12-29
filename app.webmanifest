@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "WiFi-CLOCK Web Flasher",
+  "short_name": "WiFi-CLOCK",
+  "description": "Install WiFi-CLOCK firmware on ESP32 and ESP8266 devices.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c1108",
+  "theme_color": "#10170b",
+  "categories": ["utilities", "developer", "productivity"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
